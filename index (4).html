@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTX973GET"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GNTX973GET');
+    </script>
+    <!-- SEO / メタタグ -->
+    <title>モデルAビルダー | モデルA 超詳細スタック診断</title>
+    <meta name="description" content="ソシオニクスの「モデルA」をベースにした超詳細な機能スタック診断！8つのブロックごとに当てはまる具体的な特徴を選んで、自分の本当のタイプとサブタイプを分析しよう！">
+    <meta name="keywords" content="ソシオニクス, MBTI, モデルA, 心理機能, 診断, 16タイプ, LII, ILI">
+    <meta name="author" content="にー観測所">
+
+    <!-- OGP (SNSシェア用設定) -->
+    <meta property="og:site_name" content="モデルA 超詳細スタック診断 | ソシオニクス">
+    <meta property="og:title" content="モデルAビルダー | モデルA 超詳細スタック診断">
+    <meta property="og:description" content="ソシオニクスの「モデルA」をベースにした機能スタック診断！あなたの最強機能や弱点、サブタイプを導き出します。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mofu-mitsu.github.io/model-a-builder/">
+    <meta property="og:image" content="https://mofu-mitsu.github.io/model-a-builder/ogp.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon (絵文字の🧠) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%%22 y=%2250%%22 style=%22dominant-baseline:central;text-anchor:middle;font-size:90px;%22>🧠</text></svg>">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1330533639940949"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container" id="capture-area">
+        
+        <!-- 上部のナビゲーション -->
+        <div class="top-nav no-capture">
+            <a href="https://mofu-mitsu.github.io/lab.html" id="home-link" class="top-link"><i class="fa-solid fa-house"></i> ホームに戻る</a>
+            <button id="back-to-title-btn" class="top-link hidden"><i class="fa-solid fa-rotate-left"></i> タイトルに戻る</button>
+        </div>
+
+        <!-- スタート画面 -->
+        <div id="start-screen">
+            <h1><i class="fa-solid fa-cube"></i> モデルAビルダー</h1>
+            <p class="subtitle">モデルA 超詳細スタック診断</p>
+            <p>8つのブロックごとに当てはまるものを<b>複数選択</b>してね！</p>
+            
+            <div class="input-group">
+                <label for="self-type">あなたの自認タイプ（任意）</label>
+                <input type="text" id="self-type" placeholder="例: INTJ, LII, 5w6, 未定など">
+            </div>
+
+            <button id="start-btn" class="primary-btn"><i class="fa-solid fa-play"></i> 診断スタート！</button>
+        </div>
+
+        <!-- 質問画面 -->
+        <div id="quiz-screen" class="hidden">
+            <div class="progress-bar"><span id="progress-text">1/8</span></div>
+            <h2 id="block-name"></h2>
+            <p id="block-desc" class="block-desc"></p>
+            <p class="instruction">※当てはまるものを複数選べます（迷ったら「ピンとこない」でもOK！）</p>
+            <div id="options-container" class="options-grid"></div>
+            <div class="nav-buttons">
+                <button id="back-btn" class="secondary-btn"><i class="fa-solid fa-arrow-left"></i> 戻る</button>
+                <button id="next-btn" class="primary-btn">次へ <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 結果画面 -->
+        <div id="result-screen" class="hidden">
+            <h2><i class="fa-solid fa-crown"></i> 診断結果</h2>
+            <div class="self-type-display">自認タイプ： <span id="display-self-type"></span></div>
+            <div id="subtype-result" class="highlight-box"></div>
+            
+            <!-- ★崩れ防止＆重なり防止にマージンとパディングを安全な数値に修正 -->
+            <p class="disclaimer no-capture" style="font-size: 0.85em; color: #a6adc8; text-align: center; margin: 15px auto; line-height: 1.6; padding: 0 15px; max-width: 90%;">
+                ※当診断における「LII-Ni」「ILE-Te」などのサブタイプ表記は、一般的なソシオニクスの定義ではなく、第7・第8機能（無視・証明機能）の強さにも着目した<b>独自の研究・表現</b>です。
+            </p>
+
+            <div class="result-section" id="type-desc-section">
+                <h3><i class="fa-solid fa-book-open"></i> 基本タイプの解説</h3>
+                <p id="type-description" class="desc-text"></p>
+            </div>
+
+            <div class="result-section">
+                <h3><i class="fa-solid fa-list-check"></i> あなたが選んだ機能リスト</h3>
+                <ul id="user-history-list" class="history-list"></ul>
+            </div>
+
+            <div class="result-section">
+                <h3><i class="fa-solid fa-ranking-star"></i> タイプ一致度ランキング</h3>
+                <ul id="ranking-list"></ul>
+            </div>
+            
+            <div class="action-buttons no-capture">
+                <button id="save-img-btn" class="action-btn share-color"><i class="fa-solid fa-camera"></i> 結果を画像保存</button>
+                <button id="share-btn" class="action-btn share-color"><i class="fa-solid fa-share-nodes"></i> シェアする</button>
+                <button id="retry-btn" class="action-btn retry-color" style="margin-top:15px;"><i class="fa-solid fa-rotate-right"></i> もう一度診断</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast"></div>
+    <div id="image-modal" class="hidden">
+        <div class="modal-content">
+            <p><i class="fa-solid fa-download"></i> 画像を長押しして保存してね！</p>
+            <img id="generated-image" src="" alt="診断結果">
+            <button id="close-modal-btn" class="secondary-btn">閉じる</button>
+        </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+<details id="tool-about" style="max-width:760px;margin:2.5em auto;padding:0 1.2em;font-size:15px;line-height:1.9;text-align:left;border-top:1px solid rgba(128,128,128,.35);">
+<summary style="cursor:pointer;padding:1em 0;font-weight:bold;font-size:1.05em;">このツールについて（使い方・よくある質問）</summary>
+<div style="padding-bottom:1.5em;">
+<h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">モデルAビルダーとは</h2>
+<p style="margin:0 0 1em;">ソシオニクスのモデルAの8つのブロックごとに、当てはまる特徴を複数選んでいく診断です。タイプとサブタイプの傾向を、選んだ機能の組み合わせから見ます。</p>
+<h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">使い方</h2>
+<ol style="padding-left:1.5em;margin:0 0 1em;"><li>自認タイプがあれば任意で入れます。</li><li>8ブロックそれぞれで当てはまるものを複数選びます。迷ったら「ピンとこない」でも進めます。</li><li>結果で基本タイプの解説、選んだ機能リスト、一致度ランキングが出ます。</li><li>画像保存かシェアができます。</li></ol>
+<h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">よくある質問</h2>
+<dl style="margin:0 0 1em;"><dt style="font-weight:bold;margin-top:.8em;">この診断のサブタイプ表記は一般的なものですか</dt><dd style="margin:.2em 0 0 0;">「LII-Ni」などの表記は一般的なソシオニクスの定義ではなく、第7・第8機能の強さに着目した当サイト独自の表現です。</dd><dt style="font-weight:bold;margin-top:.8em;">所要時間は</dt><dd style="margin:.2em 0 0 0;">8ブロックで5〜10分ほどです。</dd></dl>
+<p style="font-size:.85em;opacity:.75;margin:1.5em 0 0;">入力した内容はお使いの端末内（ブラウザ）で処理され、当サイトのサーバーには送信されません。アクセス解析のためGoogle Analyticsを利用しています。詳しくは<a href="https://mofu-mitsu.github.io/policy.html" style="color:inherit;">プライバシーポリシー</a>をご覧ください。</p>
+</div>
+</details>
+<style>/* body が display:flex の行レイアウトなので、ツール説明をアプリの下に全幅で置く */body{flex-wrap:wrap}#tool-about{flex:0 0 100%;box-sizing:border-box}</style>
+</body>
+</html>
